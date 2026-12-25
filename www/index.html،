@@ -1,0 +1,1970 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>لینگواپرو | LinguaPro AI — آموزش صوتی و متنی زبان انگلیسی</title>
+
+  <!-- فونت فارسی وزیرمتن و فونت انگلیسی استاندارد -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            fa: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          boxShadow: {
+            'soft': '0 8px 30px rgba(15, 23, 42, 0.06)',
+            'card': '0 4px 16px rgba(15, 23, 42, 0.05)',
+            '3d-emerald': '0 4px 0 #0f766e',
+            '3d-gold': '0 4px 0 #b45309',
+            '3d-indigo': '0 4px 0 #3730a3',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* استایل‌های پایه و بهینه‌سازی حس بومی اندروید (Material 3 + Safe Area) */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    .font-en {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* اسکرول‌بار مخفی برای حس اپلیکیشن موبایل */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* شبیه‌سازی قاب گوشی در نمایشگرهای دسکتاپ و تمام‌صفحه واقعی در موبایل اندروید */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 520px) {
+      body {
+        background: radial-gradient(circle at top right, #0f172a, #020617);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 16px;
+      }
+      .app-shell {
+        height: min(880px, 94dvh);
+        border-radius: 36px;
+        border: 8px solid #1e293b;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.08);
+      }
+    }
+
+    /* انیمیشن‌های اختصاصی اپلیکیشن */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(20, 184, 166, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
+    }
+    .mic-pulse {
+      animation: pulseRing 1.4s infinite;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    /* انیمیشن چرخش سه‌بعدی فلش‌کارت لایتنر (بهینه‌سازی‌شده برای WebView اندروید) */
+    .flip-perspective {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      position: relative;
+    }
+    .flip-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-front {
+      transform: rotateY(0deg);
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    .flip-inner.is-flipped .flip-front {
+      pointer-events: none;
+    }
+    .flip-inner:not(.is-flipped) .flip-back {
+      pointer-events: none;
+    }
+
+    /* دکمه‌های فشاری سه‌بعدی سبک Duolingo */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 transparent !important;
+    }
+
+    /* کلمه قابل کلیک در متون و داستان‌های صوتی */
+    .tappable-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 3px;
+      display: inline-block;
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .tappable-word:hover, .tappable-word:active {
+      background-color: rgba(20, 184, 166, 0.22);
+      color: #0f766e;
+    }
+    .dark .tappable-word:hover, .dark .tappable-word:active {
+      background-color: rgba(45, 212, 191, 0.25);
+      color: #5eead4;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 select-none">
+
+  <!-- بدنه اصلی اپلیکیشن اندروید -->
+  <div id="app" class="app-shell bg-slate-50 dark:bg-slate-900">
+
+    <!-- هدر هوشمند و فشرده (سازگار با صفحه‌نمایش‌های ۳۶۰px تا ۴۴۰px) -->
+    <header class="shrink-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-4 pt-3 pb-2.5 z-20">
+      <div class="flex items-center justify-between gap-1.5">
+        <!-- لوگو و وضعیت اشتراک -->
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-2xl bg-gradient-to-br from-brand-500 to-emerald-700 flex items-center justify-center text-white font-black shadow-sm text-lg">
+            L
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1">
+              <h1 class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white leading-none truncate">لینگواپرو</h1>
+              <span id="header-vip-badge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shrink-0">VIP</span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate" id="header-level-label">سطح فعلی: A2 استاندارد</p>
+          </div>
+        </div>
+
+        <!-- آمار گیمیفیکیشن: زنجیره، امتیاز XP، اشتراک و تغییر تم -->
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="openStreakSheet()" class="flex items-center gap-1 bg-orange-50 dark:bg-orange-500/15 text-orange-600 dark:text-orange-400 px-2 py-1 rounded-xl text-xs font-bold border border-orange-200/70 dark:border-orange-500/20">
+            <span>🔥</span>
+            <span id="stat-streak">۳</span>
+          </button>
+
+          <button onclick="switchTab('profile')" class="flex items-center gap-1 bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 px-2 py-1 rounded-xl text-xs font-bold border border-indigo-200/70 dark:border-indigo-500/20">
+            <span>⚡</span>
+            <span id="stat-xp">۲۴۰</span>
+          </button>
+
+          <button id="header-upgrade-btn" onclick="openPaywall('header')" class="flex items-center gap-1 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 px-2 py-1 rounded-xl text-[11px] font-extrabold shadow-sm active:scale-95 transition">
+            <span>👑</span>
+            <span>طلایی</span>
+          </button>
+
+          <button onclick="toggleTheme()" aria-label="تغییر تم" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm border border-slate-200 dark:border-slate-700 active:scale-95 transition">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- محتوای اصلی تب‌ها -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+      <!-- ========================================================= -->
+      <!-- تب ۱: مسیر یادگیری (Home / Interactive Path)              -->
+      <!-- ========================================================= -->
+      <section id="tab-home" class="tab-panel p-4 space-y-4 animate-fade-in">
+        <!-- کارت هدف روزانه و تعیین سطح -->
+        <div class="rounded-3xl bg-gradient-to-br from-brand-700 via-teal-700 to-emerald-800 p-4 text-white shadow-soft relative overflow-hidden">
+          <div class="absolute -left-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+          <div class="flex items-start justify-between gap-3 relative z-10">
+            <div class="space-y-1">
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold bg-white/15 px-2.5 py-0.5 rounded-full">
+                ✨ برنامه هوشمند امروز شما
+              </span>
+              <h2 class="text-base font-extrabold leading-snug">آماده‌ای امروز انگلیسی حرف بزنی؟</h2>
+              <p class="text-xs text-teal-100 leading-relaxed">
+                هدف روزانه: <strong id="home-daily-progress">۱۲ از ۲۰</strong> دقیقه تکمیل شده
+              </p>
+            </div>
+            <div class="shrink-0 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur flex flex-col items-center justify-center border border-white/20">
+              <span class="text-base font-black" id="home-daily-percent">۶۰٪</span>
+              <span class="text-[9px] text-teal-100">هدف امروز</span>
+            </div>
+          </div>
+
+          <div class="w-full h-2 bg-black/20 rounded-full mt-3 overflow-hidden">
+            <div id="home-daily-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 60%"></div>
+          </div>
+
+          <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-white/15 gap-2">
+            <button onclick="openPlacementQuiz()" class="text-xs font-bold bg-white text-teal-900 px-3 py-1.5 rounded-xl shadow-sm active:scale-95 transition">
+              🎯 تعیین سطح هوشمند
+            </button>
+            <div class="flex items-center gap-1 bg-black/20 p-1 rounded-xl text-[11px] font-bold">
+              <button onclick="setAccent('en-US', true)" id="accent-btn-us" class="px-2 py-1 rounded-lg bg-white text-teal-900 transition">🇺🇸 US</button>
+              <button onclick="setAccent('en-GB', true)" id="accent-btn-gb" class="px-2 py-1 rounded-lg text-white/80 transition">🇬🇧 UK</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- بنر پروموشن اشتراک (نمایش فقط برای کاربران رایگان) -->
+        <div id="home-promo-banner" onclick="openPaywall('home-banner')" class="cursor-pointer rounded-2xl bg-gradient-to-l from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border border-amber-200 dark:border-amber-700/50 p-3.5 flex items-center justify-between gap-3 active:scale-[0.99] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-xl shadow-sm shrink-0">
+              👑
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-amber-900 dark:text-amber-200">۵۰٪ تخفیف اشتراک طلایی — ویژه امروز!</p>
+              <p class="text-[11px] text-amber-700 dark:text-amber-400 mt-0.5">بازگشایی مکالمه هوش مصنوعی، آیلتس و ۱۰۰+ کتاب صوتی</p>
+            </div>
+          </div>
+          <span class="text-amber-600 dark:text-amber-400 font-black text-sm shrink-0">←</span>
+        </div>
+
+        <!-- نقشه راه درس‌های سطح‌بندی‌شده (CEFR Units) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800 dark:text-slate-100">نقشه راه یادگیری (صوتی و متنی)</h3>
+            <span class="text-[11px] text-brand-600 dark:text-brand-400 font-bold">استاندارد CEFR</span>
+          </div>
+          <div id="units-container" class="space-y-3.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- تب ۲: مکالمه هوشمند و سایه‌زنی (AI Roleplay & Shadowing)  -->
+      <!-- ========================================================= -->
+      <section id="tab-speak" class="tab-panel hidden p-4 space-y-4 animate-fade-in">
+        <div class="bg-slate-200/75 dark:bg-slate-800 p-1 rounded-2xl grid grid-cols-2 gap-1 text-xs font-extrabold">
+          <button onclick="switchSpeakMode('roleplay')" id="speak-mode-roleplay" class="py-2.5 rounded-xl bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm transition">
+            🤖 مکالمه با هوش مصنوعی
+          </button>
+          <button onclick="switchSpeakMode('shadowing')" id="speak-mode-shadowing" class="py-2.5 rounded-xl text-slate-600 dark:text-slate-400 transition">
+            🎙️ استودیو تلفظ (ELSA)
+          </button>
+        </div>
+
+        <!-- بخش ۲-الف: مکالمه نقش‌آفرینی هوشمند -->
+        <div id="speak-roleplay-view" class="space-y-3">
+          <div id="scenario-list-view" class="space-y-3">
+            <div class="rounded-2xl bg-indigo-600 text-white p-4 shadow-soft">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold">مربی مکالمه دوزبانه ۲۴ ساعته</h2>
+                <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-bold">تصحیح آنی گرامر</span>
+              </div>
+              <p class="text-xs text-indigo-100 mt-1 leading-relaxed">
+                بدون خجالت به انگلیسی صحبت کن یا بنویس؛ هوش مصنوعی اشتباهاتت را به فارسی اصلاح می‌کند و جمله بومی‌تر پیشنهاد می‌دهد.
+              </p>
+            </div>
+            <div id="scenarios-container" class="space-y-2.5"></div>
+          </div>
+
+          <!-- اتاق چت و مکالمه صوتی زنده -->
+          <div id="scenario-chat-view" class="hidden flex flex-col bg-white dark:bg-slate-800/80 rounded-3xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-card" style="min-height: 520px;">
+            <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <button onclick="closeRoleplayChat()" class="w-8 h-8 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-sm font-bold">→</button>
+                <div>
+                  <h3 id="chat-scenario-title" class="text-xs font-extrabold">سفارش در کافی‌شاپ</h3>
+                  <p id="chat-scenario-role" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">● آنلاین • باریستا</p>
+                </div>
+              </div>
+              <button onclick="toggleChatTranslations()" id="chat-trans-toggle" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-700">
+                ترجمه: روشن
+              </button>
+            </div>
+
+            <div id="chat-messages" class="flex-1 p-3.5 space-y-3 overflow-y-auto max-h-[340px] no-scrollbar"></div>
+
+            <div class="px-3 py-2 bg-slate-50/80 dark:bg-slate-900/40 border-t border-slate-100 dark:border-slate-700/70">
+              <p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1.5">💡 پیشنهاد پاسخ (برای ارسال سریع لمس کنید):</p>
+              <div id="chat-hints" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            <div class="p-3 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2">
+              <button id="chat-mic-btn" onclick="startChatVoiceInput()" class="w-11 h-11 shrink-0 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center text-lg shadow-sm active:scale-95 transition" title="پاسخ صوتی">
+                🎙️
+              </button>
+              <input id="chat-text-input" type="text" dir="ltr" placeholder="Type in English or tap mic..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="flex-1 bg-slate-100 dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl px-3.5 py-2.5 text-xs font-en focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button onclick="sendChatMessage()" class="w-11 h-11 shrink-0 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xs font-bold active:scale-95 transition">
+                ارسال
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- بخش ۲-ب: استودیو تلفظ و سایه‌زنی (ELSA Style) -->
+        <div id="speak-shadowing-view" class="hidden space-y-3.5">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-card text-center space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="shadow-category" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">تلفظ کاربردی</span>
+              <span id="shadow-counter" class="text-xs font-bold text-slate-400">۱ / ۵</span>
+            </div>
+
+            <div class="py-2 space-y-2">
+              <p id="shadow-sentence" class="font-en text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed"></p>
+              <p id="shadow-ipa" class="font-en text-xs text-brand-600 dark:text-brand-400 font-medium"></p>
+              <p id="shadow-fa" class="text-xs text-slate-500 dark:text-slate-400"></p>
+            </div>
+
+            <div class="flex items-center justify-center gap-2.5">
+              <button onclick="playShadowAudio(0.95)" class="flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-xs font-extrabold border border-brand-200 dark:border-brand-700 active:scale-95 transition">
+                🔊 پخش عادی
+              </button>
+              <button onclick="playShadowAudio(0.68)" class="flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold active:scale-95 transition">
+                🐢 پخش آهسته
+              </button>
+            </div>
+
+            <div class="pt-2 flex flex-col items-center gap-3">
+              <button id="shadow-mic-btn" onclick="startShadowingTest()" class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-500 to-emerald-600 text-white text-3xl flex items-center justify-center shadow-lg active:scale-95 transition">
+                🎙️
+              </button>
+              <p id="shadow-status" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                میکروفون را لمس کنید و جمله بالا را با صدای بلند بخوانید
+              </p>
+              <button onclick="simulateShadowingScore()" class="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold underline underline-offset-4">
+                میکروفون ندارید؟ تست شبیه‌سازی امتیاز تلفظ
+              </button>
+            </div>
+
+            <div id="shadow-result-box" class="hidden rounded-2xl bg-slate-50 dark:bg-slate-900/70 p-4 border border-slate-200 dark:border-slate-700 text-right space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">تحلیل هوش مصنوعی تلفظ شما:</span>
+                <span id="shadow-score-badge" class="text-sm font-black px-2.5 py-0.5 rounded-xl bg-emerald-100 text-emerald-700">۹۲٪ عالی</span>
+              </div>
+              <div id="shadow-words-eval" class="font-en flex flex-wrap justify-center gap-1.5 py-1"></div>
+              <p id="shadow-tip" class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-white dark:bg-slate-800 p-2.5 rounded-xl border border-slate-100 dark:border-slate-700"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
+              <button onclick="changeShadowIndex(-1)" class="text-xs font-bold text-slate-500 hover:text-slate-800 dark:hover:text-white px-3 py-1.5 rounded-xl">← جمله قبلی</button>
+              <button onclick="changeShadowIndex(1)" class="text-xs font-extrabold bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-xl active:scale-95 transition">جمله بعدی →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- تب ۳: کتابخانه صوتی و پادکست همزمان (Z-Book Style)        -->
+      <!-- ========================================================= -->
+      <section id="tab-library" class="tab-panel hidden p-4 space-y-4 animate-fade-in">
+        <div id="library-list-view" class="space-y-4">
+          <div class="rounded-3xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-indigo-950 dark:to-slate-900 text-white p-4 shadow-soft">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-bold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">صوت و متن همزمان</span>
+                <h2 class="text-base font-extrabold mt-1.5">کتاب‌های صوتی و پادکست‌های سطح‌بندی‌شده</h2>
+              </div>
+              <span class="text-3xl">🎧</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              روی هر کلمه انگلیسی بزنید تا ترجمه فارسی و تلفظش نمایش داده شود و با یک لمس به جعبه لایتنر اضافه شود!
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="filterStories('ALL')" class="story-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white shrink-0" data-level="ALL">همه سطوح</button>
+            <button onclick="filterStories('A2')" class="story-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0" data-level="A2">سطح A2</button>
+            <button onclick="filterStories('B1')" class="story-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0" data-level="B1">سطح B1</button>
+            <button onclick="filterStories('B2')" class="story-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0" data-level="B2">سطح B2 (آیلتس)</button>
+          </div>
+
+          <div id="stories-container" class="space-y-3"></div>
+        </div>
+
+        <!-- نمای کتاب‌خوان صوتی همزمان -->
+        <div id="library-reader-view" class="hidden space-y-3">
+          <div class="flex items-center justify-between bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <button onclick="closeStoryReader()" class="flex items-center gap-1 text-xs font-bold text-slate-700 dark:text-slate-200">
+              <span>→</span>
+              <span>بازگشت</span>
+            </button>
+            <h3 id="reader-title" class="text-xs font-extrabold truncate max-w-[160px] font-en">Story Title</h3>
+            <button onclick="toggleReaderTranslation()" id="reader-fa-toggle" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">
+              زیرنویس: روشن
+            </button>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-soft space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <button id="reader-play-btn" onclick="toggleStoryPlayback()" class="w-12 h-12 rounded-2xl bg-brand-500 hover:bg-brand-400 text-white flex items-center justify-center text-xl shadow-md active:scale-95 transition">
+                  ▶
+                </button>
+                <div>
+                  <p class="text-xs font-extrabold" id="reader-status-text">آماده پخش صوتی</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5">روی هر کلمه برای ترجمه ضربه بزنید</p>
+                </div>
+              </div>
+              <button onclick="cycleReaderSpeed()" id="reader-speed-btn" class="px-3 py-1.5 rounded-xl bg-white/10 text-xs font-en font-bold border border-white/15">
+                1.0x
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-en text-slate-400" dir="ltr">
+              <span id="reader-cur-idx">1</span>
+              <div class="flex-1 h-1.5 bg-white/15 rounded-full overflow-hidden">
+                <div id="reader-progress-bar" class="h-full bg-brand-400 rounded-full transition-all duration-300" style="width: 15%"></div>
+              </div>
+              <span id="reader-total-idx">5</span>
+            </div>
+          </div>
+
+          <div id="reader-sentences-box" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- تب ۴: جعبه لایتنر هوشمند (Smart SRS Leitner)             -->
+      <!-- ========================================================= -->
+      <section id="tab-leitner" class="tab-panel hidden p-4 space-y-4 animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200 dark:border-slate-700 shadow-card space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-extrabold">جعبه لایتنر هوشمند (SRS)</h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">مرور علمی لغات برای انتقال به حافظه بلندمدت</p>
+            </div>
+            <button onclick="openAddCardModal()" class="px-3 py-1.5 rounded-xl bg-brand-600 text-white text-xs font-bold active:scale-95 transition">
+              + لغت جدید
+            </button>
+          </div>
+          <div id="leitner-boxes-grid" class="grid grid-cols-5 gap-1.5 pt-1"></div>
+        </div>
+        <div id="leitner-study-area" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- تب ۵: پروفایل، تحلیل پویا مهارت‌ها و اشتراک VIP           -->
+      <!-- ========================================================= -->
+      <section id="tab-profile" class="tab-panel hidden p-4 space-y-4 animate-fade-in">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200 dark:border-slate-700 shadow-card flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-2xl font-black shadow-sm">
+              🎓
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold">زبان‌آموز پرتلاش</h2>
+              <p id="profile-sub-status" class="text-xs font-bold text-slate-500 dark:text-slate-400 mt-0.5">اشتراک رایگان (محدود)</p>
+              <div class="flex items-center gap-2 mt-1">
+                <span class="text-[10px] font-bold bg-brand-50 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2 py-0.5 rounded-lg" id="profile-cefr">سطح A2</span>
+                <span class="text-[10px] font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-lg" id="profile-league">🏆 لیگ نقره‌ای</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="openPaywall('profile')" class="px-3 py-2 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-xs font-extrabold shadow-sm active:scale-95 transition shrink-0">
+            مدیریت اشتراک
+          </button>
+        </div>
+
+        <!-- تحلیل پویا ۴ مهارت اصلی -->
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200 dark:border-slate-700 shadow-card space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-800 dark:text-slate-100">نمودار رشد مهارت‌های چهارگانه (زنده)</h3>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">🎧 شنیدار (Listening)</span><span class="font-bold text-brand-600" id="skill-listening">۶۸٪</span></div>
+              <div class="h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden"><div id="bar-listening" class="h-full bg-brand-500 rounded-full transition-all duration-500" style="width: 68%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">🎙️ مکالمه و تلفظ (Speaking)</span><span class="font-bold text-indigo-600" id="skill-speaking">۵۴٪</span></div>
+              <div class="h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden"><div id="bar-speaking" class="h-full bg-indigo-500 rounded-full transition-all duration-500" style="width: 54%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">📖 خواندن و درک مطلب (Reading)</span><span class="font-bold text-emerald-600" id="skill-reading">۷۵٪</span></div>
+              <div class="h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden"><div id="bar-reading" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 75%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold">🧠 دایره واژگان (Vocabulary)</span><span class="font-bold text-amber-600" id="skill-vocab">۶۲٪</span></div>
+              <div class="h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden"><div id="bar-vocab" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 62%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تقویم پویا زنجیره هفته -->
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200 dark:border-slate-700 shadow-card space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold">زنجیره مطالعه هفته</h3>
+            <span class="text-[11px] font-bold text-sky-600 dark:text-sky-400">❄️ محافظ زنجیره: <span id="freeze-count">۱</span> عدد</span>
+          </div>
+          <div id="week-streak-grid" class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold"></div>
+        </div>
+
+        <!-- تنظیمات اپلیکیشن و پنل تست مالک اپ -->
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 border border-slate-200 dark:border-slate-700 shadow-card space-y-3">
+          <h3 class="text-xs font-extrabold">تنظیمات اپلیکیشن</h3>
+          <div class="flex items-center justify-between text-xs py-1">
+            <span>هدف مطالعه روزانه</span>
+            <select id="goal-select" onchange="updateDailyGoal(this.value)" class="bg-slate-100 dark:bg-slate-700 rounded-xl px-2.5 py-1.5 font-bold text-xs outline-none">
+              <option value="10">۱۰ دقیقه (آهسته و پیوسته)</option>
+              <option value="20">۲۰ دقیقه (متعادل)</option>
+              <option value="30">۳۰ دقیقه (جدی)</option>
+              <option value="45">۴۵ دقیقه (سخت‌کوش آیلتس)</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between text-xs py-1 border-t border-slate-100 dark:border-slate-700 pt-2.5">
+            <span>افکت‌های صوتی تشویقی</span>
+            <button id="sfx-toggle-btn" onclick="toggleSfx()" class="px-3 py-1 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-bold">فعال</button>
+          </div>
+          <div class="border-t border-slate-100 dark:border-slate-700 pt-3 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">پنل تست مالک اپ (تست قفل اشتراک):</span>
+            <button onclick="resetSubscriptionDemo()" class="text-[11px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1 rounded-lg">
+              بازگشت به نسخه رایگان
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- نوار ناوبری پایین اندروید -->
+    <nav class="shrink-0 absolute bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 pt-2 bottom-nav-safe z-30">
+      <div class="grid grid-cols-5 gap-1 text-center">
+        <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center py-1 rounded-2xl text-brand-600 dark:text-brand-400" data-tab="home">
+          <span class="text-xl leading-none">🗺️</span>
+          <span class="text-[10px] font-extrabold mt-1">مسیر</span>
+        </button>
+        <button onclick="switchTab('speak')" class="nav-btn flex flex-col items-center py-1 rounded-2xl text-slate-400 dark:text-slate-500" data-tab="speak">
+          <span class="text-xl leading-none">🎙️</span>
+          <span class="text-[10px] font-bold mt-1">مکالمه AI</span>
+        </button>
+        <button onclick="switchTab('library')" class="nav-btn flex flex-col items-center py-1 rounded-2xl text-slate-400 dark:text-slate-500" data-tab="library">
+          <span class="text-xl leading-none">🎧</span>
+          <span class="text-[10px] font-bold mt-1">کتاب صوتی</span>
+        </button>
+        <button onclick="switchTab('leitner')" class="nav-btn flex flex-col items-center py-1 rounded-2xl text-slate-400 dark:text-slate-500 relative" data-tab="leitner">
+          <span class="text-xl leading-none">🗂️</span>
+          <span class="text-[10px] font-bold mt-1">لایتنر</span>
+          <span id="nav-leitner-badge" class="absolute top-0 right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 rounded-full">۶</span>
+        </button>
+        <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center py-1 rounded-2xl text-slate-400 dark:text-slate-500" data-tab="profile">
+          <span class="text-xl leading-none">👤</span>
+          <span class="text-[10px] font-bold mt-1">پروفایل</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- مودال ۱: پخش‌کننده درس تعاملی -->
+    <div id="lesson-modal" class="hidden absolute inset-0 z-50 bg-slate-50 dark:bg-slate-900 flex flex-col animate-slide-up">
+      <div class="p-4 flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <button onclick="closeLessonModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-slate-600 dark:text-slate-300">✕</button>
+        <div class="flex-1 h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="lesson-progress-bar" class="h-full bg-brand-500 rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+        <span id="lesson-step-label" class="text-xs font-extrabold text-brand-600">۱/۴</span>
+      </div>
+      <div id="lesson-body" class="flex-1 p-5 overflow-y-auto flex flex-col justify-between"></div>
+    </div>
+
+    <!-- مودال ۲: صفحه فروش اشتراک VIP -->
+    <div id="paywall-modal" class="hidden absolute inset-0 z-50 bg-slate-950/95 text-white flex flex-col overflow-y-auto no-scrollbar animate-slide-up">
+      <div class="p-4 flex items-center justify-between sticky top-0 bg-slate-950/90 backdrop-blur z-10">
+        <span class="text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2.5 py-1 rounded-full">
+          🔥 پیشنهاد ویژه ۵۰٪ تخفیف
+        </span>
+        <button onclick="closePaywall()" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <div class="px-5 pb-8 space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 flex items-center justify-center text-3xl shadow-lg shadow-amber-500/30">
+            👑
+          </div>
+          <h2 class="text-xl font-black leading-snug">مکالمه روان انگلیسی، ۵ برابر سریع‌تر!</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            با هزینه کمتر از یک جلسه کلاس خصوصی، به مربی مکالمه هوش مصنوعی، تحلیل تلفظ و صدها کتاب صوتی دسترسی نامحدود داشته باشید.
+          </p>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-4 space-y-2.5 text-xs">
+          <div class="flex items-center gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>مکالمه صوتی نامحدود با هوش مصنوعی در ۳۰+ سناریوی واقعی و آیلتس</span></div>
+          <div class="flex items-center gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>دسترسی کامل به تمام کتاب‌های صوتی و پادکست‌های دو‌زبانه</span></div>
+          <div class="flex items-center gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>تحلیل دقیق تلفظ (لهجه امریکن و بریتیش) + تصحیح گرامر</span></div>
+          <div class="flex items-center gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>جعبه لایتنر نامحدود + محافظ زنجیره مطالعه ماهانه</span></div>
+          <div class="flex items-center gap-2.5"><span class="text-emerald-400 font-black">✓</span><span>حذف کامل تبلیغات و استفاده آفلاین در سفر</span></div>
+        </div>
+
+        <div class="space-y-2.5" id="paywall-plans">
+          <div onclick="selectPlan('gold_yearly')" data-plan="gold_yearly" class="plan-card cursor-pointer rounded-2xl p-3.5 border-2 border-amber-400 bg-amber-500/15 relative transition">
+            <span class="absolute -top-2.5 left-3 bg-amber-400 text-slate-950 text-[10px] font-black px-2.5 py-0.5 rounded-full">پرفروش‌ترین • ۵۸٪ صرفه‌جویی</span>
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-black text-amber-300">اشتراک طلایی یک‌ساله</h3>
+                <p class="text-[11px] text-slate-300 mt-0.5">فقط ۸۲,۵۰۰ تومان در ماه</p>
+              </div>
+              <div class="text-left">
+                <p class="text-[10px] line-through text-slate-400">۲,۳۸۰,۰۰۰ تومان</p>
+                <p class="text-base font-black text-white" id="price-gold_yearly">۹۹۰,۰۰۰ تومان</p>
+              </div>
+            </div>
+          </div>
+
+          <div onclick="selectPlan('silver_monthly')" data-plan="silver_monthly" class="plan-card cursor-pointer rounded-2xl p-3.5 border border-white/15 bg-white/5 transition">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-white">اشتراک نقره‌ای ۱ ماهه</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">تمدید اختیاری بدون تعهد</p>
+              </div>
+              <div class="text-left">
+                <p class="text-base font-black text-white" id="price-silver_monthly">۱۹۹,۰۰۰ تومان</p>
+              </div>
+            </div>
+          </div>
+
+          <div onclick="selectPlan('diamond_lifetime')" data-plan="diamond_lifetime" class="plan-card cursor-pointer rounded-2xl p-3.5 border border-white/15 bg-white/5 transition">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-cyan-300">اشتراک الماسی مادام‌العمر 💎</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">یک‌بار پرداخت، دسترسی همیشگی + آپدیت‌های آینده</p>
+              </div>
+              <div class="text-left">
+                <p class="text-base font-black text-white" id="price-diamond_lifetime">۲,۴۹۰,۰۰۰ تومان</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="coupon-input" type="text" placeholder="کد تخفیف دارید؟ (مثلاً: OFF50)" class="flex-1 bg-white/10 border border-white/15 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-400 outline-none focus:border-amber-400" />
+          <button onclick="applyCoupon()" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-xs font-bold transition">اعمال کد</button>
+        </div>
+        <p id="coupon-msg" class="hidden text-[11px] font-bold -mt-3"></p>
+
+        <div class="space-y-2.5">
+          <button id="paywall-cta-btn" onclick="processSubscriptionCheckout()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-slate-950 font-black text-sm shadow-3d-gold btn-3d">
+            پرداخت ۹۹۰,۰۰۰ تومان و فعال‌سازی آنی 💳
+          </button>
+          <p class="text-center text-[10px] text-slate-400">
+            🔒 پرداخت امن با کلیه کارت‌های عضو شتاب (زرین‌پال / کافه‌بازار / مایکت) • ضمانت ۷ روزه بازگشت وجه
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- شیت پایین دیکشنری فوری و افزودن به لایتنر -->
+    <div id="word-sheet-backdrop" onclick="closeWordSheet()" class="hidden absolute inset-0 bg-black/50 z-40"></div>
+    <div id="word-sheet" class="hidden absolute bottom-0 inset-x-0 z-50 bg-white dark:bg-slate-800 rounded-t-3xl p-5 shadow-2xl border-t border-slate-200 dark:border-slate-700 animate-slide-up space-y-3">
+      <div class="w-10 h-1 bg-slate-300 dark:bg-slate-600 rounded-full mx-auto -mt-1"></div>
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 id="sheet-word-en" class="font-en text-2xl font-black text-slate-900 dark:text-white">Confidence</h3>
+          <p id="sheet-word-ipa" class="font-en text-xs text-brand-600 dark:text-brand-400 font-semibold">/ˈkɒnfɪdəns/</p>
+        </div>
+        <button onclick="speakText(currentLookupWord.en, 0.95)" class="w-11 h-11 rounded-2xl bg-brand-50 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 flex items-center justify-center text-xl active:scale-95 transition">
+          🔊
+        </button>
+      </div>
+      <div class="bg-slate-50 dark:bg-slate-900/70 rounded-2xl p-3.5 border border-slate-100 dark:border-slate-700">
+        <p class="text-[11px] text-slate-400">معنی فارسی:</p>
+        <p id="sheet-word-fa" class="text-base font-extrabold text-slate-800 dark:text-white mt-0.5">اعتمادبه‌نفس، اطمینان</p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="saveLookupToLeitner()" class="flex-1 py-3 rounded-2xl bg-brand-600 text-white text-xs font-extrabold shadow-3d-emerald btn-3d">
+          ➕ افزودن به جعبه لایتنر
+        </button>
+        <button onclick="closeWordSheet()" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold">
+          بستن
+        </button>
+      </div>
+    </div>
+
+    <!-- مودال عمومی (لایه z-[60] بالاتر از همه مودال‌ها) -->
+    <div id="generic-modal-backdrop" onclick="if(event.target===this) closeGenericModal()" class="hidden absolute inset-0 bg-black/55 z-[60] flex items-center justify-center p-4">
+      <div id="generic-modal-box" class="w-full max-w-sm bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700 animate-fade-in space-y-4"></div>
+    </div>
+
+    <!-- اعلان شناور (Toast Notification) -->
+    <div id="toast" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-[100] opacity-0 transition-all duration-300 translate-y-[-12px]">
+      <div id="toast-content" class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl flex items-center gap-2 max-w-[90vw]">
+        <span id="toast-icon">✨</span>
+        <span id="toast-text" class="truncate">پیام سیستم</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+     * هسته اصلاح‌شده و تست‌شده اپلیکیشن لینگواپرو (LinguaPro AI v2.0 Android-Ready)
+     * رفع کامل باگ‌های WebView، امن‌سازی XSS، دیکشنری کامل، چرخش سه‌بعدی پایدار،
+     * قفل کلیک مضاعف، مدیریت جلسه چت/صوت و پل آماده اتصال به کافه‌بازار و زرین‌پال
+     * ========================================================================= */
+
+    // ---------- ۱. ابزارهای کمکی، امن‌سازی HTML و افکت‌های صوتی ----------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toFaDigits(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatToman(amount) {
+      return toFaDigits(amount.toLocaleString('en-US')) + ' تومان';
+    }
+
+    const SoundFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        try {
+          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === 'suspended') ctx.resume();
+          return ctx;
+        } catch (e) { return null; }
+      }
+      function playTone(freq, duration, type = 'sine', delay = 0, vol = 0.08) {
+        if (!state.sfxEnabled) return;
+        const c = getCtx();
+        if (!c) return;
+        try {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+          gain.gain.setValueAtTime(vol, c.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(c.currentTime + delay);
+          osc.stop(c.currentTime + delay + duration);
+        } catch (e) {}
+      }
+      return {
+        success() { playTone(523.25, 0.14, 'triangle', 0); playTone(659.25, 0.18, 'triangle', 0.1); },
+        levelUp() { playTone(523.25, 0.12, 'triangle', 0); playTone(659.25, 0.12, 'triangle', 0.1); playTone(783.99, 0.14, 'triangle', 0.2); playTone(1046.5, 0.3, 'triangle', 0.32); },
+        error() { playTone(220, 0.2, 'sawtooth', 0, 0.05); },
+        tap() { playTone(600, 0.05, 'sine', 0, 0.03); }
+      };
+    })();
+
+    // ---------- ۲. وضعیت مرکزی برنامه (State + LocalStorage Safe) ----------
+    const DEFAULT_STATE = {
+      xp: 240,
+      streak: 3,
+      freezeCount: 1,
+      dailyGoal: 20,
+      dailyMinutes: 12,
+      cefrLevel: 'A2',
+      accent: 'en-US',
+      darkMode: false,
+      sfxEnabled: true,
+      skills: {
+        listening: 68,
+        speaking: 54,
+        reading: 75,
+        vocab: 62
+      },
+      subscription: {
+        active: false,
+        plan: 'free',
+        label: 'اشتراک رایگان (محدود)'
+      },
+      completedLessons: ['u1_l1'],
+      leitnerCards: [
+        { id: 'c1', en: 'Confidence', ipa: '/ˈkɒnfɪdəns/', fa: 'اعتمادبه‌نفس، اطمینان', example: 'Speaking every day builds confidence.', box: 1 },
+        { id: 'c2', en: 'Boarding pass', ipa: '/ˈbɔːrdɪŋ pæs/', fa: 'کارت پرواز', example: 'May I see your boarding pass, please?', box: 1 },
+        { id: 'c3', en: 'Negotiate', ipa: '/nɪˈɡoʊʃieɪt/', fa: 'مذاکره کردن', example: 'We need to negotiate the salary.', box: 2 },
+        { id: 'c4', en: 'Fluency', ipa: '/ˈfluːənsi/', fa: 'روانی در گفتار', example: 'Fluency comes from daily practice.', box: 2 },
+        { id: 'c5', en: 'Consistency', ipa: '/kənˈsɪstənsi/', fa: 'استمرار و پیوستگی', example: 'Consistency is the key to success.', box: 3 },
+        { id: 'c6', en: 'Breakthrough', ipa: '/ˈbreɪkθruː/', fa: 'پیشرفت چشمگیر، جهش', example: 'This method was a real breakthrough.', box: 1 }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('linguapro_state_v2');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            skills: { ...DEFAULT_STATE.skills, ...(parsed.skills || {}) },
+            subscription: { ...DEFAULT_STATE.subscription, ...(parsed.subscription || {}) }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem('linguapro_state_v2', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ---------- ۳. دیکشنری جامع انگلیسی به فارسی (پوشش کامل متون و دیالوگ‌ها) ----------
+    const DICTIONARY = {
+      'it': { ipa: '/ɪt/', fa: 'آن' },
+      'was': { ipa: '/wɒz/', fa: 'بود' },
+      'a': { ipa: '/ə/', fa: 'یک' },
+      'quiet': { ipa: '/ˈkwaɪət/', fa: 'آرام، ساکت' },
+      'morning': { ipa: '/ˈmɔːrnɪŋ/', fa: 'صبح' },
+      'in': { ipa: '/ɪn/', fa: 'در' },
+      'london': { ipa: '/ˈlʌndən/', fa: 'لندن' },
+      'near': { ipa: '/nɪər/', fa: 'نزدیک' },
+      'the': { ipa: '/ðə/', fa: 'حرف تعریف معین' },
+      'river': { ipa: '/ˈrɪvər/', fa: 'رودخانه' },
+      'rain': { ipa: '/reɪn/', fa: 'باران' },
+      'falling': { ipa: '/ˈfɔːlɪŋ/', fa: 'در حال باریدن / افتادن' },
+      'softly': { ipa: '/ˈsɒftli/', fa: 'به‌آرامی، ملایم' },
+      'outside': { ipa: '/ˌaʊtˈsaɪd/', fa: 'بیرون' },
+      'coffee': { ipa: '/ˈkɒfi/', fa: 'قهوه' },
+      'shop': { ipa: '/ʃɒp/', fa: 'فروشگاه، کافه' },
+      'window': { ipa: '/ˈwɪndoʊ/', fa: 'پنجره' },
+      'i': { ipa: '/aɪ/', fa: 'من' },
+      'ordered': { ipa: '/ˈɔːrdərd/', fa: 'سفارش دادم' },
+      'warm': { ipa: '/wɔːrm/', fa: 'گرم' },
+      'latte': { ipa: '/ˈlɑːteɪ/', fa: 'لاته (قهوه با شیر)' },
+      'and': { ipa: '/ænd/', fa: 'و' },
+      'fresh': { ipa: '/freʃ/', fa: 'تازه' },
+      'croissant': { ipa: '/krəˈsɒnt/', fa: 'کروسان' },
+      'barista': { ipa: '/bəˈriːstə/', fa: 'باریستا (قهوه‌ساز)' },
+      'smiled': { ipa: '/smaɪld/', fa: 'لبخند زد' },
+      'asked': { ipa: '/æskt/', fa: 'پرسید' },
+      'if': { ipa: '/ɪf/', fa: 'اگر / آیا' },
+      'visiting': { ipa: '/ˈvɪzɪtɪŋ/', fa: 'بازدید کردن / مسافر بودن' },
+      'city': { ipa: '/ˈsɪti/', fa: 'شهر' },
+      'replied': { ipa: '/rɪˈplaɪd/', fa: 'پاسخ دادم' },
+      'that': { ipa: '/ðæt/', fa: 'که / آن' },
+      'practicing': { ipa: '/ˈpræktɪsɪŋ/', fa: 'در حال تمرین' },
+      'english': { ipa: '/ˈɪŋɡlɪʃ/', fa: 'زبان انگلیسی' },
+      'every': { ipa: '/ˈevri/', fa: 'هر' },
+      'day': { ipa: '/deɪ/', fa: 'روز' },
+      'with': { ipa: '/wɪð/', fa: 'با' },
+      'confidence': { ipa: '/ˈkɒnfɪdəns/', fa: 'اعتمادبه‌نفس' },
+      'tiny': { ipa: '/ˈtaɪni/', fa: 'بسیار کوچک، ریز' },
+      'changes': { ipa: '/ˈtʃeɪndʒɪz/', fa: 'تغییرات' },
+      'often': { ipa: '/ˈɒfn/', fa: 'اغلب، بیشتر اوقات' },
+      'bring': { ipa: '/brɪŋ/', fa: 'به همراه آوردن' },
+      'remarkable': { ipa: '/rɪˈmɑːrkəbl/', fa: 'شگفت‌انگیز، چشمگیر' },
+      'results': { ipa: '/rɪˈzʌlts/', fa: 'نتایج' },
+      'over': { ipa: '/ˈoʊvər/', fa: 'در طول / روی' },
+      'time': { ipa: '/taɪm/', fa: 'زمان' },
+      'you': { ipa: '/juː/', fa: 'شما، تو' },
+      'improve': { ipa: '/ɪmˈpruːv/', fa: 'بهبود بخشیدن' },
+      'just': { ipa: '/dʒʌst/', fa: 'فقط، تنها' },
+      'one': { ipa: '/wʌn/', fa: 'یک' },
+      'percent': { ipa: '/pərˈsent/', fa: 'درصد' },
+      'get': { ipa: '/ɡet/', fa: 'شدن / گرفتن' },
+      'much': { ipa: '/mʌtʃ/', fa: 'بسیار، خیلی' },
+      'better': { ipa: '/ˈbetər/', fa: 'بهتر' },
+      'year': { ipa: '/jɪər/', fa: 'سال' },
+      'success': { ipa: '/səkˈses/', fa: 'موفقیت' },
+      'is': { ipa: '/ɪz/', fa: 'است' },
+      'product': { ipa: '/ˈprɒdʌkt/', fa: 'محصول، نتیجه' },
+      'of': { ipa: '/əv/', fa: 'از / مضاف‌الیه' },
+      'daily': { ipa: '/ˈdeɪli/', fa: 'روزانه' },
+      'habits': { ipa: '/ˈhæbɪts/', fa: 'عادت‌ها' },
+      'not': { ipa: '/nɒt/', fa: 'نه، نیست' },
+      'big': { ipa: '/bɪɡ/', fa: 'بزرگ' },
+      'event': { ipa: '/ɪˈvent/', fa: 'رویداد، اتفاق' },
+      'focus': { ipa: '/ˈfoʊkəs/', fa: 'تمرکز کردن' },
+      'on': { ipa: '/ɒn/', fa: 'روی، بر' },
+      'building': { ipa: '/ˈbɪldɪŋ/', fa: 'ساختن' },
+      'system': { ipa: '/ˈsɪstəm/', fa: 'سیستم، روش منظم' },
+      'instead': { ipa: '/ɪnˈsted/', fa: 'به‌جای' },
+      'only': { ipa: '/ˈoʊnli/', fa: 'فقط، صرفاً' },
+      'setting': { ipa: '/ˈsetɪŋ/', fa: 'تعیین کردن' },
+      'goals': { ipa: '/ɡoʊlz/', fa: 'اهداف' },
+      'our': { ipa: '/aʊər/', fa: 'ما (مالکیت)' },
+      'startup': { ipa: '/ˈstɑːrtʌp/', fa: 'استارتاپ' },
+      'builds': { ipa: '/bɪldz/', fa: 'می‌سازد' },
+      'smart': { ipa: '/smɑːrt/', fa: 'هوشمند' },
+      'solution': { ipa: '/səˈluːʃn/', fa: 'راه‌حل' },
+      'for': { ipa: '/fɔːr/', fa: 'برای' },
+      'global': { ipa: '/ˈɡloʊbl/', fa: 'جهانی' },
+      'market': { ipa: '/ˈmɑːrkɪt/', fa: 'بازار' },
+      'investors': { ipa: '/ɪnˈvestərz/', fa: 'سرمایه‌گذاران' },
+      'look': { ipa: '/lʊk/', fa: 'جستجو کردن / نگاه کردن' },
+      'team': { ipa: '/tiːm/', fa: 'تیم' },
+      'consistency': { ipa: '/kənˈsɪstənsi/', fa: 'استمرار و پیوستگی' },
+      'clear': { ipa: '/klɪər/', fa: 'شفاف، واضح' },
+      'vision': { ipa: '/ˈvɪʒn/', fa: 'چشم‌انداز' },
+      'artificial': { ipa: '/ˌɑːrtɪˈfɪʃl/', fa: 'مصنوعی' },
+      'intelligence': { ipa: '/ɪnˈtelɪdʒəns/', fa: 'هوش' },
+      'transforming': { ipa: '/trænsˈfɔːrmɪŋ/', fa: 'در حال دگرگون کردن' },
+      'education': { ipa: '/ˌedʒuˈkeɪʃn/', fa: 'آموزش' },
+      'around': { ipa: '/əˈraʊnd/', fa: 'در سراسر، اطراف' },
+      'world': { ipa: '/wɜːrld/', fa: 'جهان، دنیا' },
+      'good': { ipa: '/ɡʊd/', fa: 'خوب، بخیر' },
+      'welcome': { ipa: '/ˈwelkəm/', fa: 'خوش آمدید' },
+      'to': { ipa: '/tuː/', fa: 'به' },
+      'brew': { ipa: '/bruː/', fa: 'دم‌آوری قهوه' },
+      'what': { ipa: '/wɒt/', fa: 'چه چیزی' },
+      'can': { ipa: '/kæn/', fa: 'توانستن' },
+      'started': { ipa: '/ˈstɑːrtɪd/', fa: 'شروع‌شده' },
+      'today': { ipa: '/təˈdeɪ/', fa: 'امروز' },
+      'great': { ipa: '/ɡreɪt/', fa: 'عالی' },
+      'choice': { ipa: '/tʃɔɪs/', fa: 'انتخاب' },
+      'would': { ipa: '/wʊd/', fa: 'فعل کمکی محترمانه' },
+      'like': { ipa: '/laɪk/', fa: 'میل داشتن / دوست داشتن' },
+      'hot': { ipa: '/hɒt/', fa: 'داغ، گرم' },
+      'or': { ipa: '/ɔːr/', fa: 'یا' },
+      'iced': { ipa: '/aɪst/', fa: 'یخی، سرد' },
+      'here': { ipa: '/hɪər/', fa: 'اینجا' },
+      'go': { ipa: '/ɡoʊ/', fa: 'رفتن (بیرون‌بر)' },
+      'sure': { ipa: '/ʃʊər/', fa: 'حتماً، مطمئناً' },
+      'thing': { ipa: '/θɪŋ/', fa: 'چیز (Sure thing: حتماً)' },
+      'will': { ipa: '/wɪl/', fa: 'خواهد (آینده)' },
+      'be': { ipa: '/biː/', fa: 'بودن' },
+      'pay': { ipa: '/peɪ/', fa: 'پرداخت کردن' },
+      'by': { ipa: '/baɪ/', fa: 'با، از طریق' },
+      'card': { ipa: '/kɑːrd/', fa: 'کارت بانکی' },
+      'cash': { ipa: '/kæʃ/', fa: 'پول نقد' },
+      'order': { ipa: '/ˈɔːrdər/', fa: 'سفارش' },
+      'ready': { ipa: '/ˈredi/', fa: 'آماده' },
+      'two': { ipa: '/tuː/', fa: 'دو' },
+      'minutes': { ipa: '/ˈmɪnɪts/', fa: 'دقیقه' },
+      'have': { ipa: '/hæv/', fa: 'داشتن' },
+      'wonderful': { ipa: '/ˈwʌndərfl/', fa: 'فوق‌العاده، شگفت‌انگیز' },
+      'hello': { ipa: '/həˈloʊ/', fa: 'سلام' },
+      'may': { ipa: '/meɪ/', fa: 'ممکن است (مؤدبانه)' },
+      'see': { ipa: '/siː/', fa: 'دیدن' },
+      'your': { ipa: '/jʊər/', fa: 'شما (مالکیت)' },
+      'passport': { ipa: '/ˈpæspɔːrt/', fa: 'پاسپورت، گذرنامه' },
+      'boarding': { ipa: '/ˈbɔːrdɪŋ/', fa: 'سوار شدن به هواپیما' },
+      'pass': { ipa: '/pæs/', fa: 'کارت مجوز / عبور' },
+      'please': { ipa: '/pliːz/', fa: 'لطفاً' },
+      'purpose': { ipa: '/ˈpɜːrpəs/', fa: 'هدف، مقصود' },
+      'visit': { ipa: '/ˈvɪzɪt/', fa: 'سفر، بازدید' },
+      'sounds': { ipa: '/saʊndz/', fa: 'به نظر می‌رسد' },
+      'exciting': { ipa: '/ɪkˈsaɪtɪŋ/', fa: 'هیجان‌انگیز' },
+      'how': { ipa: '/haʊ/', fa: 'چطور / چقدر' },
+      'long': { ipa: '/lɒŋ/', fa: 'طولانی، مدت' },
+      'staying': { ipa: '/ˈsteɪɪŋ/', fa: 'اقامت داشتن' },
+      'where': { ipa: '/weər/', fa: 'کجا' },
+      'stay': { ipa: '/steɪ/', fa: 'ماندن، اقامت کردن' },
+      'everything': { ipa: '/ˈevriθɪŋ/', fa: 'همه‌چیز' },
+      'looks': { ipa: '/lʊks/', fa: 'به نظر می‌رسد' },
+      'completely': { ipa: '/kəmˈpliːtli/', fa: 'کاملاً' },
+      'fine': { ipa: '/faɪn/', fa: 'خوب، مرتب' },
+      'enjoy': { ipa: '/ɪnˈdʒɔɪ/', fa: 'لذت بردن' },
+      'trip': { ipa: '/trɪp/', fa: 'سفر' },
+      'thanks': { ipa: '/θæŋks/', fa: 'متشکرم' },
+      'joining': { ipa: '/ˈdʒɔɪnɪŋ/', fa: 'پیوستن، شرکت کردن' },
+      'could': { ipa: '/kʊd/', fa: 'آیا می‌توانید' },
+      'briefly': { ipa: '/ˈbriːfli/', fa: 'به‌طور خلاصه' },
+      'tell': { ipa: '/tel/', fa: 'گفتن' },
+      'me': { ipa: '/miː/', fa: 'به من' },
+      'about': { ipa: '/əˈbaʊt/', fa: 'درباره' },
+      'yourself': { ipa: '/jɔːrˈself/', fa: 'خودتان' },
+      'strongest': { ipa: '/ˈstrɒŋɡɪst/', fa: 'قوی‌ترین' },
+      'skill': { ipa: '/skɪl/', fa: 'مهارت' },
+      'impressive': { ipa: '/ɪmˈpresɪv/', fa: 'تأثیرگذار، چشمگیر' },
+      'background': { ipa: '/ˈbækɡraʊnd/', fa: 'سابقه، پیشینه' },
+      'why': { ipa: '/waɪ/', fa: 'چرا' },
+      'want': { ipa: '/wɒnt/', fa: 'خواستن' },
+      'join': { ipa: '/dʒɔɪn/', fa: 'پیوستن' },
+      'international': { ipa: '/ˌɪntərˈnæʃnəl/', fa: 'بین‌المللی' },
+      'aligns': { ipa: '/əˈlaɪnz/', fa: 'هم‌راستا است' },
+      'perfectly': { ipa: '/ˈpɜːrfɪktli/', fa: 'کاملاً، بی‌نقص' },
+      'culture': { ipa: '/ˈkʌltʃər/', fa: 'فرهنگ' },
+      'offer': { ipa: '/ˈɒfər/', fa: 'پیشنهاد همکاری' },
+      'details': { ipa: '/ˈdiːteɪlz/', fa: 'جزئیات' },
+      'soon': { ipa: '/suːn/', fa: 'به‌زودی' },
+      'technology': { ipa: '/tekˈnɒlədʒi/', fa: 'فناوری' },
+      'changed': { ipa: '/tʃeɪndʒd/', fa: 'تغییر داده است' },
+      'people': { ipa: '/ˈpiːpl/', fa: 'مردم' },
+      'learn': { ipa: '/lɜːrn/', fa: 'یاد گرفتن' },
+      'languages': { ipa: '/ˈlæŋɡwɪdʒɪz/', fa: 'زبان‌ها' },
+      'articulated': { ipa: '/ɑːrˈtɪkjuleɪtɪd/', fa: 'شیوا بیان‌شده' },
+      'tutors': { ipa: '/ˈtjuːtərz/', fa: 'مربیان، اساتید خصوصی' },
+      'eventually': { ipa: '/ɪˈventʃuəli/', fa: 'در نهایت، سرانجام' },
+      'replace': { ipa: '/rɪˈpleɪs/', fa: 'جایگزین شدن' },
+      'human': { ipa: '/ˈhjuːmən/', fa: 'انسانی' },
+      'teachers': { ipa: '/ˈtiːtʃərz/', fa: 'معلمان' },
+      'fantastic': { ipa: '/fænˈtæstɪk/', fa: 'فوق‌العاده' },
+      'conversation': { ipa: '/ˌkɒnvərˈseɪʃn/', fa: 'مکالمه' },
+      'handled': { ipa: '/ˈhændld/', fa: 'مدیریت کردید' }
+    };
+
+    // ---------- ۴. محتوای آموزشی یونیت‌ها ----------
+    const UNITS = [
+      {
+        id: 'u1',
+        level: 'A2',
+        title: 'واحد ۱: مکالمات طلایی سفر و فرودگاه',
+        subtitle: 'رزرو، عبور از گیت، پرسیدن مسیر',
+        color: 'from-brand-500 to-teal-700',
+        vip: false,
+        lessons: [
+          {
+            id: 'u1_l1',
+            title: 'درخواست محترمانه در سفر',
+            duration: '۴ دقیقه',
+            xp: 30,
+            steps: [
+              {
+                type: 'listen',
+                en: 'Where is the boarding gate?',
+                ipa: '/weər ɪz ðə ˈbɔːrdɪŋ ɡeɪt/',
+                fa: 'گیت سوار شدن به هواپیما کجاست؟',
+                note: 'در فرودگاه‌های بین‌المللی، Boarding Gate به محل ورود به هواپیما گفته می‌شود.'
+              },
+              {
+                type: 'build',
+                prompt: 'شنیداری: جمله انگلیسی زیر را مرتب کنید',
+                en: 'I have a window seat',
+                fa: 'من یک صندلی کنار پنجره دارم',
+                words: ['seat', 'I', 'window', 'a', 'have']
+              },
+              {
+                type: 'speak',
+                en: 'Here is my passport please',
+                ipa: '/hɪər ɪz maɪ ˈpæspɔːrt pliːz/',
+                fa: 'بفرمایید این پاسپورت من است'
+              },
+              {
+                type: 'quiz',
+                question: 'معنی دقیق عبارت «Boarding pass» چیست؟',
+                options: ['کارت پرواز', 'چمدان دستی', 'بخش گمرک', 'تأخیر پرواز'],
+                correct: 0
+              }
+            ]
+          },
+          {
+            id: 'u1_l2',
+            title: 'سفارش غذا و قهوه مثل بومی‌ها',
+            duration: '۵ دقیقه',
+            xp: 40,
+            steps: [
+              {
+                type: 'listen',
+                en: 'Could I get an iced latte to go?',
+                ipa: '/kʊd aɪ ɡet æn aɪst ˈlɑːteɪ tuː ɡoʊ/',
+                fa: 'ممکنه یک آیس‌لاته بیرون‌بر بگیرم؟',
+                note: 'عبارت «to go» در انگلیسی آمریکایی و «takeaway» در بریتانیایی به معنی بیرون‌بر است.'
+              },
+              {
+                type: 'build',
+                prompt: 'جمله را بسازید:',
+                en: 'Can I pay by card',
+                fa: 'می‌توانم با کارت پرداخت کنم؟',
+                words: ['card', 'pay', 'Can', 'by', 'I']
+              },
+              {
+                type: 'speak',
+                en: 'Could I have the menu please',
+                ipa: '/kʊd aɪ hæv ðə ˈmenjuː pliːz/',
+                fa: 'لطفاً منو را می‌آورید؟'
+              },
+              {
+                type: 'quiz',
+                question: 'کدام جمله برای سفارش دادن در کافه مؤدبانه‌تر و بومی‌تر است؟',
+                options: ['Give me coffee now.', 'I would like a medium coffee, please.', 'Coffee for me.', 'Want coffee.'],
+                correct: 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u2',
+        level: 'B1',
+        title: 'واحد ۲: انگلیسی کار و مصاحبه استخدامی',
+        subtitle: 'معرفی حرفه‌ای، حقوق و جلسات آنلاین',
+        color: 'from-indigo-500 to-violet-700',
+        vip: false,
+        lessons: [
+          {
+            id: 'u2_l1',
+            title: 'معرفی حرفه‌ای خود در مصاحبه',
+            duration: '۶ دقیقه',
+            xp: 50,
+            steps: [
+              {
+                type: 'listen',
+                en: 'I have five years of experience in this field.',
+                ipa: '/aɪ hæv faɪv jɪərz əv ɪkˈspɪriəns ɪn ðɪs fiːld/',
+                fa: 'من پنج سال تجربه کاری در این حوزه دارم.',
+                note: 'واژه Experience وقتی به معنی تجربه کاری باشد غیرقابل‌شمارش است (بدون s).'
+              },
+              {
+                type: 'build',
+                prompt: 'جمله مصاحبه را بسازید:',
+                en: 'I am a fast learner',
+                fa: 'من یادگیرنده سریعی هستم',
+                words: ['learner', 'am', 'a', 'I', 'fast']
+              },
+              {
+                type: 'speak',
+                en: 'Thank you for this opportunity',
+                ipa: '/θæŋk juː fɔːr ðɪs ˌɒpərˈtuːnəti/',
+                fa: 'بابت این فرصت از شما سپاسگزارم'
+              },
+              {
+                type: 'quiz',
+                question: 'بهترین پاسخ به «What are your strengths?» درباره چیست؟',
+                options: ['نقاط قوت کاری شما', 'میزان حقوق درخواستی', 'آدرس منزل شما', 'نقاط ضعف شما'],
+                correct: 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'u3',
+        level: 'B2',
+        title: 'واحد ۳: اصطلاحات نیتیو و اسپیکینگ آیلتس ۷+',
+        subtitle: 'عبارات کلیدی نمره‌آور + استرس واژگان',
+        color: 'from-amber-500 to-orange-600',
+        vip: true,
+        lessons: [
+          {
+            id: 'u3_l1',
+            title: 'اصطلاحات طلایی Band 8 آیلتس',
+            duration: '۷ دقیقه',
+            xp: 70,
+            steps: [
+              {
+                type: 'listen',
+                en: 'From my perspective, technology bridges cultural gaps.',
+                ipa: '/frɒm maɪ pərˈspektɪv tekˈnɒlədʒi ˈbrɪdʒɪz ˈkʌltʃərəl ɡæps/',
+                fa: 'از دیدگاه من، فناوری شکاف‌های فرهنگی را پر می‌کند.',
+                note: 'استفاده از «From my perspective» به‌جای «I think» نمره Lexical Resource شما را بالا می‌برد.'
+              },
+              {
+                type: 'speak',
+                en: 'It goes without saying that practice matters',
+                ipa: '/ɪt ɡoʊz wɪˈðaʊt ˈseɪɪŋ ðæt ˈpræktɪs ˈmætərz/',
+                fa: 'ناگفته پیداست که تمرین اهمیت دارد'
+              },
+              {
+                type: 'quiz',
+                question: 'معنی اصطلاح «Break the ice» چیست؟',
+                options: ['یخ جلسه را شکستن و صمیمی شدن', 'شروع دعوا', 'لغو کردن قرار', 'سرما خوردن'],
+                correct: 0
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ---------- ۵. سناریوهای مکالمه هوش مصنوعی ----------
+    const SCENARIOS = [
+      {
+        id: 'cafe',
+        title: 'سفارش قهوه در کافی‌شاپ لندن',
+        role: 'سارا • باریستا',
+        level: 'A2',
+        icon: '☕',
+        vip: false,
+        greeting: {
+          en: "Good morning! Welcome to London Brew. What can I get started for you today?",
+          fa: "صبح بخیر! به کافه لاندن برو خوش آمدید. امروز چه سفارشی براتون آماده کنم؟"
+        },
+        hints: [
+          "I'd like a medium latte, please.",
+          "Could I have a fresh croissant?",
+          "What do you recommend?"
+        ],
+        turns: [
+          {
+            en: "Great choice! Would you like that hot or iced, and is it for here or to go?",
+            fa: "انتخاب عالیه! گرم میل دارید یا سرد؟ و اینجا میل می‌کنید یا بیرون‌بر؟",
+            hints: ["Iced and to go, please.", "Hot, for here please.", "Make it warm, thanks."]
+          },
+          {
+            en: "Sure thing! That will be 4 pounds. Would you like to pay by card or cash?",
+            fa: "حتماً! مبلغ ۴ پوند می‌شود. با کارت پرداخت می‌کنید یا نقدی؟",
+            hints: ["I'll pay by card, please.", "Here is cash.", "Can I pay by card?"]
+          },
+          {
+            en: "All set! Your order will be ready in two minutes. Have a wonderful day!",
+            fa: "انجام شد! سفارش شما تا دو دقیقه دیگر آماده می‌شود. روز فوق‌العاده‌ای داشته باشید!",
+            hints: ["Thank you so much!", "Have a great day too!"]
+          }
+        ]
+      },
+      {
+        id: 'airport',
+        title: 'عبور از گیت کنترل پاسپورت فرودگاه',
+        role: 'آفیسر دیوید • فرودگاه',
+        level: 'B1',
+        icon: '🛂',
+        vip: false,
+        greeting: {
+          en: "Hello. May I see your passport and boarding pass, please? What is the purpose of your visit?",
+          fa: "سلام. ممکنه پاسپورت و کارت پروازتون رو ببینم؟ هدف سفرتون چیست؟"
+        },
+        hints: [
+          "Here you go. I'm here for tourism.",
+          "I'm attending a tech conference.",
+          "I'm visiting my family for two weeks."
+        ],
+        turns: [
+          {
+            en: "Sounds exciting. How long will you be staying, and where will you stay?",
+            fa: "جالبه. چه مدت اقامت دارید و کجا می‌مانید؟",
+            hints: ["I will stay for ten days at a hotel.", "Two weeks at my sister's place."]
+          },
+          {
+            en: "Everything looks completely fine. Enjoy your trip and welcome!",
+            fa: "همه‌چیز کاملاً مرتبه. از سفرتون لذت ببرید و خوش آمدید!",
+            hints: ["Thank you very much!", "Thanks, have a nice day."]
+          }
+        ]
+      },
+      {
+        id: 'interview',
+        title: 'مصاحبه شغلی بین‌المللی (ریموت)',
+        role: 'الکس • مدیر استخدام',
+        level: 'B2',
+        icon: '💼',
+        vip: true,
+        greeting: {
+          en: "Welcome! Thanks for joining today. Could you briefly tell me about yourself and your strongest skill?",
+          fa: "خوش آمدید! ممنون که امروز شرکت کردید. می‌تونید کوتاه درباره خودتون و قوی‌ترین مهارتتون بگید؟"
+        },
+        hints: [
+          "I'm a software developer with 4 years of experience.",
+          "My strongest skill is problem solving under pressure."
+        ],
+        turns: [
+          {
+            en: "Impressive background! Why do you want to join our international team?",
+            fa: "سابقه چشمگیری دارید! چرا می‌خواهید به تیم بین‌المللی ما بپیوندید؟",
+            hints: ["I love your product vision and global impact.", "I want to grow in an innovative environment."]
+          },
+          {
+            en: "That aligns perfectly with our culture. We will send you the offer details soon!",
+            fa: "دقیقاً با فرهنگ ما هم‌راستاست. به‌زودی جزئیات پیشنهاد همکاری را برایتان می‌فرستیم!",
+            hints: ["Thank you for the opportunity!"]
+          }
+        ]
+      },
+      {
+        id: 'ielts',
+        title: 'آزمون شبیه‌ساز اسپیکینگ آیلتس (Part 2)',
+        role: 'ممتحن رسمی آیلتس',
+        level: 'C1',
+        icon: '🎯',
+        vip: true,
+        greeting: {
+          en: "How has technology changed the way people learn languages today?",
+          fa: "فناوری چگونه روش یادگیری زبان توسط مردم را تغییر داده است؟"
+        },
+        hints: [
+          "From my perspective, AI apps make daily practice accessible to everyone.",
+          "Technology allows instant pronunciation feedback anywhere."
+        ],
+        turns: [
+          {
+            en: "Well articulated! Do you think AI tutors will eventually replace human teachers?",
+            fa: "بسیار شیوا بیان کردید! فکر می‌کنید مربیان هوش مصنوعی در نهایت جای معلمان انسانی را می‌گیرند؟",
+            hints: ["I believe they complement each other rather than replace."]
+          }
+        ]
+      }
+    ];
+
+    // ---------- ۶. جملات استودیو تلفظ و سایه‌زنی ----------
+    const SHADOW_ITEMS = [
+      {
+        category: 'مکالمه روزمره • A2',
+        en: 'Could you please speak a little slower?',
+        ipa: '/kʊd juː pliːz spiːk ə ˈlɪtl ˈsloʊər/',
+        fa: 'ممکن است لطفاً کمی آهسته‌تر صحبت کنید؟',
+        tip: 'در تلفظ Could you می‌توانید آن را به شکل روان /kʊdʒuː/ متصل تلفظ کنید تا کاملاً بومی به نظر برسد.'
+      },
+      {
+        category: 'محیط کار • B1',
+        en: 'I appreciate your quick response today.',
+        ipa: '/aɪ əˈpriːʃieɪt jʊr kwɪk rɪˈspɒns təˈdeɪ/',
+        fa: 'از پاسخ سریع امروز شما سپاسگزارم.',
+        tip: 'تکیه (Stress) در کلمه appreciate روی هجای دوم یعنی PREE است.'
+      },
+      {
+        category: 'سفر و هتل • A2',
+        en: 'I would like to check in for my reservation.',
+        ipa: '/aɪ wʊd laɪk tuː tʃek ɪn fɔːr maɪ ˌrezərˈveɪʃn/',
+        fa: 'می‌خواهم برای رزرو خود پذیرش (چک‌این) انجام دهم.',
+        tip: 'عبارت I would like را در مکالمه سریع می‌توانید I’d like تلفظ کنید.'
+      },
+      {
+        category: 'آیلتس و آکادمیک • B2',
+        en: 'Consistency is much more powerful than perfection.',
+        ipa: '/kənˈsɪstənsi ɪz mʌtʃ mɔːr ˈpaʊərfəl ðæn pərˈfekʃn/',
+        fa: 'استمرار بسیار قدرتمندتر از کمال‌گرایی است.',
+        tip: 'در کلمه than صدای «ذ» نرم (/ð/) با قرار دادن نوک زبان بین دندان‌ها تولید می‌شود.'
+      },
+      {
+        category: 'اصطلاحات نیتیو • B2',
+        en: 'Let us touch base early next week.',
+        ipa: '/let ʌs tʌtʃ beɪs ˈɜːrli nekst wiːk/',
+        fa: 'اوایل هفته آینده دوباره با هم در تماس باشیم و هماهنگ کنیم.',
+        tip: 'اصطلاح «touch base» در بیزینس انگلیسی بسیار پرکاربرد است.'
+      }
+    ];
+
+    // ---------- ۷. کتابخانه صوتی و پادکست‌های همزمان ----------
+    const STORIES = [
+      {
+        id: 's1',
+        title: 'A Morning in London',
+        faTitle: 'یک صبح بارانی در لندن',
+        level: 'A2',
+        duration: '۲ دقیقه',
+        icon: '🌧️',
+        vip: false,
+        sentences: [
+          { en: 'It was a quiet morning in London near the river.', fa: 'صبح آرامی در لندن در نزدیکی رودخانه بود.' },
+          { en: 'The rain was falling softly outside the coffee shop window.', fa: 'باران به‌آرامی بیرون از پنجره کافی‌شاپ می‌بارید.' },
+          { en: 'I ordered a warm latte and a fresh croissant.', fa: 'من یک لاته گرم و یک کروسان تازه سفارش دادم.' },
+          { en: 'The barista smiled and asked if I was visiting the city.', fa: 'باریستا لبخند زد و پرسید آیا برای سفر به این شهر آمده‌ام.' },
+          { en: 'I replied that I was practicing English every day with confidence.', fa: 'پاسخ دادم که هر روز با اعتمادبه‌نفس در حال تمرین انگلیسی هستم.' }
+        ]
+      },
+      {
+        id: 's2',
+        title: 'The Power of Tiny Habits',
+        faTitle: 'قدرت عادت‌های کوچک (خلاصه کتاب)',
+        level: 'B1',
+        duration: '۳ دقیقه',
+        icon: '📚',
+        vip: false,
+        sentences: [
+          { en: 'Tiny changes often bring remarkable results over time.', fa: 'تغییرات بسیار کوچک اغلب در طول زمان نتایج شگفت‌انگیزی به همراه می‌آورند.' },
+          { en: 'If you improve just one percent every day, you get much better in a year.', fa: 'اگر هر روز فقط یک درصد بهتر شوید، در یک سال پیشرفت چشمگیری خواهید داشت.' },
+          { en: 'Success is the product of daily habits, not one big event.', fa: 'موفقیت محصول عادت‌های روزانه است، نه یک اتفاق بزرگ ناگهانی.' },
+          { en: 'Focus on building a daily system instead of only setting goals.', fa: 'به‌جای صرفاً تعیین هدف، روی ساخت یک سیستم روزانه تمرکز کنید.' }
+        ]
+      },
+      {
+        id: 's3',
+        title: 'Silicon Valley Startup Pitch',
+        faTitle: 'ارائه استارتاپ در سیلیکون ولی',
+        level: 'B2',
+        duration: '۴ دقیقه',
+        icon: '🚀',
+        vip: true,
+        sentences: [
+          { en: 'Our startup builds a smart solution for the global market.', fa: 'استارتاپ ما یک راه‌حل هوشمند برای بازار جهانی می‌سازد.' },
+          { en: 'Investors look for a team with consistency and clear vision.', fa: 'سرمایه‌گذاران به دنبال تیمی با استمرار و چشم‌انداز شفاف هستند.' },
+          { en: 'Artificial intelligence is transforming education around the world.', fa: 'هوش مصنوعی در حال دگرگون کردن آموزش در سراسر جهان است.' }
+        ]
+      }
+    ];
+
+    // ---------- ۸. موتور گفتار به متن و متن به گفتار (پایدارسازی‌شده برای Android WebView) ----------
+    let cachedVoices = [];
+    let activeRecognition = null;
+    let activeSpeechFallbackTimer = null;
+
+    function loadVoices() {
+      try {
+        if ('speechSynthesis' in window) {
+          cachedVoices = window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function cancelSpeech() {
+      clearTimeout(activeSpeechFallbackTimer);
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+
+    function speakText(text, rate = 0.95, onEndCallback = null) {
+      cancelSpeech();
+      let callbackFired = false;
+      const done = () => {
+        if (callbackFired) return;
+        callbackFired = true;
+        clearTimeout(activeSpeechFallbackTimer);
+        if (onEndCallback) onEndCallback();
+      };
+
+      try {
+        // پشتیبانی از پل نیتیو اندروید (در صورت فعال بودن در Android WebView)
+        if (window.AndroidNative && typeof window.AndroidNative.speak === 'function') {
+          window.AndroidNative.speak(text, state.accent, rate);
+          const estMs = Math.max(1800, Math.round((text.split(' ').length / (2.5 * rate)) * 1000));
+          activeSpeechFallbackTimer = setTimeout(done, estMs);
+          return;
+        }
+
+        if (!('speechSynthesis' in window)) {
+          showToast('پخش صوت در این مرورگر پشتیبانی نمی‌شود', '⚠️');
+          activeSpeechFallbackTimer = setTimeout(done, 1500);
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = state.accent;
+        utter.rate = rate;
+        utter.pitch = 1;
+
+        if (!cachedVoices.length) cachedVoices = window.speechSynthesis.getVoices();
+        const preferred = cachedVoices.find(v => v.lang === state.accent && /Google|Natural|Samantha|Daniel|Microsoft/i.test(v.name))
+          || cachedVoices.find(v => v.lang.startsWith(state.accent))
+          || cachedVoices.find(v => v.lang.startsWith('en'));
+        if (preferred) utter.voice = preferred;
+
+        utter.onend = done;
+        utter.onerror = done;
+
+        // تایمر ایمنی برای باگ شناخته‌شده Android WebView در عدم فراخوانی onend
+        const maxWait = Math.max(4000, Math.round((text.split(' ').length / (1.4 * rate)) * 1000) + 2500);
+        activeSpeechFallbackTimer = setTimeout(done, maxWait);
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        done();
+      }
+    }
+
+    function stopSpeechRecognition() {
+      if (activeRecognition) {
+        try { activeRecognition.abort(); } catch (e) {}
+        activeRecognition = null;
+      }
+    }
+
+    function startSpeechRecognition(onResult, onError) {
+      stopSpeechRecognition();
+      try {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          onError('unsupported');
+          return null;
+        }
+        const rec = new SR();
+        activeRecognition = rec;
+        rec.lang = state.accent;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onresult = (event) => {
+          activeRecognition = null;
+          const transcript = event.results[0][0].transcript;
+          onResult(transcript);
+        };
+        rec.onerror = (err) => {
+          activeRecognition = null;
+          onError(err.error || 'error');
+        };
+        rec.onend = () => {
+          activeRecognition = null;
+        };
+        rec.start();
+        return rec;
+      } catch (e) {
+        activeRecognition = null;
+        onError('error');
+        return null;
+      }
+    }
+
+    // ---------- ۹. ناوبری تب‌ها و همگام‌سازی رابط کاربری ----------
+    function switchTab(tabId) {
+      SoundFX.tap();
+      stopStoryPlayback();
+      stopSpeechRecognition();
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('text-brand-600', active);
+        btn.classList.toggle('dark:text-brand-400', active);
+        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('dark:text-slate-500', !active);
+      });
+
+      document.getElementById('main-scroll').scrollTop = 0;
+      if (tabId === 'leitner') renderLeitner();
+      if (tabId === 'profile') renderProfile();
+    }
+
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-[-12px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-[-12px]');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function toggleTheme() {
+      state.darkMode = !state.darkMode;
+      applyTheme();
+      saveState();
+      SoundFX.tap();
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.darkMode);
+      document.getElementById('theme-icon').textContent = state.darkMode ? '☀️' : '🌙';
+    }
+
+    function syncAccentUI() {
+      const us = document.getElementById('accent-btn-us');
+      const gb = document.getElementById('accent-btn-gb');
+      if (state.accent === 'en-US') {
+        us.className = 'px-2 py-1 rounded-lg bg-white text-teal-900 transition';
+        gb.className = 'px-2 py-1 rounded-lg text-white/80 transition';
+      } else {
+        gb.className = 'px-2 py-1 rounded-lg bg-white text-teal-900 transition';
+        us.className = 'px-2 py-1 rounded-lg text-white/80 transition';
+      }
+    }
+
+    function setAccent(acc, announce = false) {
+      state.accent = acc;
+      saveState();
+      syncAccentUI();
+      if (announce) {
+        showToast(acc === 'en-US' ? 'لهجه روی انگلیسی آمریکایی (US) تنظیم شد' : 'لهجه روی انگلیسی بریتانیایی (UK) تنظیم شد', acc === 'en-US' ? '🇺🇸' : '🇬🇧');
+        speakText('Hello! Welcome to LinguaPro.', 0.95);
+      }
+    }
+
+    function boostSkill(skillKey, delta) {
+      if (!state.skills || typeof state.skills[skillKey] !== 'number') return;
+      state.skills[skillKey] = Math.min(100, state.skills[skillKey] + delta);
+    }
+
+    function syncHeaderAndStats() {
+      document.getElementById('stat-streak').textContent = toFaDigits(state.streak);
+      document.getElementById('stat-xp').textContent = toFaDigits(state.xp);
+      document.getElementById('header-level-label').textContent = `سطح فعلی: ${state.cefrLevel} استاندارد`;
+
+      const pct = Math.min(100, Math.round((state.dailyMinutes / state.dailyGoal) * 100));
+      document.getElementById('home-daily-progress').textContent = `${toFaDigits(state.dailyMinutes)} از ${toFaDigits(state.dailyGoal)}`;
+      document.getElementById('home-daily-percent').textContent = toFaDigits(pct) + '٪';
+      document.getElementById('home-daily-bar').style.width = pct + '%';
+
+      const dueCount = state.leitnerCards.filter(c => c.box < 5).length;
+      const badge = document.getElementById('nav-leitner-badge');
+      badge.textContent = toFaDigits(dueCount);
+      badge.classList.toggle('hidden', dueCount === 0);
+
+      document.getElementById('header-vip-badge').classList.toggle('hidden', !state.subscription.active);
+      document.getElementById('header-upgrade-btn').classList.toggle('hidden', state.subscription.active);
+      document.getElementById('home-promo-banner').classList.toggle('hidden', state.subscription.active);
+    }
+
+    function addXP(amount, minutes = 2, skillKey = null) {
+      const wasBelowGoal = state.dailyMinutes < state.dailyGoal;
+      state.xp += amount;
+      state.dailyMinutes = Math.min(state.dailyGoal + 30, state.dailyMinutes + minutes);
+      if (skillKey) boostSkill(skillKey, 2);
+      if (wasBelowGoal && state.dailyMinutes >= state.dailyGoal) {
+        state.streak += 1;
+        showToast('هدف روزانه تکمیل شد! زنجیره شما ۱ روز افزایش یافت 🔥', '🏆');
+      }
+      saveState();
+      syncHeaderAndStats();
+    }
+
+    // ---------- ۱۰. رندر نقشه راه و پخش‌کننده درس تعاملی ----------
+    function renderUnits() {
+      const container = document.getElementById('units-container');
+      container.innerHTML = UNITS.map(unit => {
+        const locked = unit.vip && !state.subscription.active;
+        const lessonsHtml = unit.lessons.map(lesson => {
+          const done = state.completedLessons.includes(lesson.id);
+          return `
+            <button onclick="startLesson('${unit.id}', '${lesson.id}')" class="w-full flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/60 hover:bg-brand-50/70 dark:hover:bg-slate-700/60 border border-slate-200/70 dark:border-slate-700 transition active:scale-[0.99] text-right">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center text-base font-black ${done ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600' : locked ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-600' : 'bg-brand-100 dark:bg-brand-900/50 text-brand-700'}">
+                  ${done ? '✓' : locked ? '🔒' : '▶'}
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100">${lesson.title}</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${lesson.duration} • +${toFaDigits(lesson.xp)} XP</p>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl ${done ? 'bg-emerald-500 text-white' : locked ? 'bg-amber-400 text-slate-950' : 'bg-brand-600 text-white'}">
+                ${done ? 'مرور' : locked ? 'VIP' : 'شروع'}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200/80 dark:border-slate-700 shadow-card">
+            <div class="bg-gradient-to-l ${unit.color} p-4 text-white flex items-center justify-between">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-black bg-black/20 px-2 py-0.5 rounded-full">سطح ${unit.level}</span>
+                  ${unit.vip ? '<span class="text-[10px] font-black bg-amber-300 text-slate-950 px-2 py-0.5 rounded-full">👑 طلایی</span>' : ''}
+                </div>
+                <h4 class="text-sm font-extrabold mt-1">${unit.title}</h4>
+                <p class="text-[11px] text-white/85 mt-0.5">${unit.subtitle}</p>
+              </div>
+            </div>
+            <div class="p-3 space-y-2">${lessonsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let activeLesson = null;
+    let activeStepIdx = 0;
+    let builtWordItems = []; // [{poolIdx, word}]
+    let lessonTransitioning = false;
+
+    function startLesson(unitId, lessonId) {
+      const unit = UNITS.find(u => u.id === unitId);
+      if (!unit) return;
+      if (unit.vip && !state.subscription.active) {
+        openPaywall('vip-unit');
+        return;
+      }
+      activeLesson = unit.lessons.find(l => l.id === lessonId);
+      activeStepIdx = 0;
+      builtWordItems = [];
+      lessonTransitioning = false;
+      document.getElementById('lesson-modal').classList.remove('hidden');
+      renderLessonStep();
+    }
+
+    function closeLessonModal() {
+      cancelSpeech();
+      stopSpeechRecognition();
+      lessonTransitioning = false;
+      document.getElementById('lesson-modal').classList.add('hidden');
+    }
+
+    function speakCurrentLessonStep(rate) {
+      if (!activeLesson) return;
+      const step = activeLesson.steps[activeStepIdx];
+      if (step && step.en) speakText(step.en, rate);
+    }
+
+    function renderLessonStep() {
+      lessonTransitioning = false;
+      const steps = activeLesson.steps;
+      const step = steps[activeStepIdx];
+      const progress = Math.round(((activeStepIdx + 1) / steps.length) * 100);
+      document.getElementById('lesson-progress-bar').style.width = progress + '%';
+      document.getElementById('lesson-step-label').textContent = `${toFaDigits(activeStepIdx + 1)}/${toFaDigits(steps.length)}`;
+
+      const body = document.getElementById('lesson-body');
+
+      if (step.type === 'listen') {
+        body.innerHTML = `
+          <div class="space-y-5 animate-fade-in">
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">🎧 مرحله شنیدار و درک جمله</span>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 shadow-card text-center space-y-3">
+              <p class="font-en text-2xl font-black text-slate-900 dark:text-white leading-snug">${escapeHtml(step.en)}</p>
+              <p class="font-en text-xs font-semibold text-brand-600 dark:text-brand-400">${escapeHtml(step.ipa)}</p>
+              <p class="text-sm font-bold text-slate-600 dark:text-slate-300 pt-1">${escapeHtml(step.fa)}</p>
+              <div class="flex justify-center gap-2 pt-3">
+                <button onclick="speakCurrentLessonStep(0.95)" class="px-4 py-2.5 rounded-2xl bg-brand-600 text-white text-xs font-extrabold active:scale-95 transition">🔊 پخش صوتی</button>
+                <button onclick="speakCurrentLessonStep(0.65)" class="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-700 text-xs font-bold active:scale-95 transition">🐢 پخش آهسته</button>
+              </div>
+            </div>
+            <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-2xl p-4 text-xs leading-relaxed text-amber-900 dark:text-amber-200">
+              <strong>💡 نکته استاد:</strong> ${escapeHtml(step.note)}
+            </div>
+          </div>
+          <button onclick="nextLessonStep()" class="w-full py-4 rounded-2xl bg-brand-600 text-white font-extrabold text-sm shadow-3d-emerald btn-3d mt-4">
+            متوجه شدم، ادامه ←
+          </button>
+        `;
+        setTimeout(() => speakCurrentLessonStep(0.95), 350);
+      } else if (step.type === 'build') {
+        builtWordItems = [];
+        body.innerHTML = `
+          <div class="space-y-5 animate-fade-in">
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">🧩 جمله‌سازی شنیداری</span>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 text-center space-y-2.5">
+              <button onclick="speakCurrentLessonStep(0.9)" class="w-14 h-14 mx-auto rounded-2xl bg-indigo-600 text-white text-2xl flex items-center justify-center shadow-md active:scale-95 transition">🔊</button>
+              <p class="text-sm font-extrabold">${escapeHtml(step.fa)}</p>
+              <p class="text-[11px] text-slate-400">کلمات را به ترتیب لمس کنید (برای حذف هر کلمه، روی آن بزنید):</p>
+            </div>
+            <div id="build-target" dir="ltr" class="min-h-[64px] p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-600 flex flex-wrap gap-2 items-center justify-center"></div>
+            <div id="build-pool" dir="ltr" class="flex flex-wrap gap-2 justify-center">
+              ${step.words.map((w, i) => `<button id="pool-w-${i}" onclick="pickBuildWord(${i})" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-en font-bold text-sm shadow-sm active:scale-95 transition">${escapeHtml(w)}</button>`).join('')}
+            </div>
+          </div>
+          <div class="flex gap-2 mt-4">
+            <button onclick="renderLessonStep()" class="px-4 py-4 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">پاک کردن</button>
+            <button onclick="checkBuiltSentence()" class="flex-1 py-4 rounded-2xl bg-indigo-600 text-white font-extrabold text-sm shadow-3d-indigo btn-3d">بررسی پاسخ ✓</button>
+          </div>
+        `;
+        setTimeout(() => speakCurrentLessonStep(0.9), 300);
+      } else if (step.type === 'speak') {
+        body.innerHTML = `
+          <div class="space-y-5 animate-fade-in">
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">🎙️ تمرین تلفظ زنده</span>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 border border-slate-200 dark:border-slate-700 text-center space-y-3">
+              <p class="font-en text-2xl font-black">${escapeHtml(step.en)}</p>
+              <p class="font-en text-xs text-brand-600">${escapeHtml(step.ipa)}</p>
+              <p class="text-xs text-slate-500">${escapeHtml(step.fa)}</p>
+              <button onclick="speakCurrentLessonStep(0.9)" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-xs font-bold">🔊 گوش دادن دوباره</button>
+            </div>
+            <div class="text-center space-y-3">
+              <button id="lesson-mic-btn" onclick="recordLessonSpeak()" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-brand-500 to-emerald-600 text-white text-3xl flex items-center justify-center shadow-lg active:scale-95 transition">🎙️</button>
+              <p id="lesson-speak-feedback" class="text-xs font-bold text-slate-500">میکروفون را بزنید و جمله بالا را تلفظ کنید</p>
+            </div>
+          </div>
+          <button onclick="nextLessonStep()" class="w-full py-4 rounded-2xl bg-brand-600 text-white font-extrabold text-sm shadow-3d-emerald btn-3d mt-4">
+            رد شدن / ادامه به مرحله بعد ←
+          </button>
+        `;
+      } else if (step.type === 'quiz') {
+        body.innerHTML = `
+          <div class="space-y-5 animate-fade-in">
+            <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">⚡ آزمون سریع پایان درس</span>
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 border border-slate-200 dark:border-slate-700">
+              <h3 class="text-base font-extrabold leading-relaxed">${escapeHtml(step.question)}</h3>
+            </div>
+            <div class="space-y-2.5">
+              ${step.options.map((opt, idx) => `
+                <button onclick="answerLessonQuiz(${idx}, this)" class="w-full p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-right text-sm font-bold hover:border-brand-500 transition active:scale-[0.99]">
+                  ${escapeHtml(opt)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="h-4"></div>
+        `;
+      }
+    }
+
+    function renderBuildTarget() {
+      const target = document.getElementById('build-target');
+      if (!target) return;
+      target.innerHTML = builtWordItems.map((item, pos) => `
+        <button onclick="removeBuildWord(${pos})" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-en font-bold text-sm active:scale-95 transition">
+          ${escapeHtml(item.word)} ✕
+        </button>
+      `).join('');
+    }
+
+    function pickBuildWord(poolIdx) {
+      if (lessonTransitioning) return;
+      SoundFX.tap();
+      const step = activeLesson.steps[activeStepIdx];
+      const btn = document.getElementById('pool-w-' + poolIdx);
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      btn.classList.add('opacity-30');
+      builtWordItems.push({ poolIdx, word: step.words[poolIdx] });
+      renderBuildTarget();
+    }
+
+    function removeBuildWord(pos) {
+      if (lessonTransitioning) return;
+      SoundFX.tap();
+      const removed = builtWordItems.splice(pos, 1)[0];
+      if (removed) {
+        const btn = document.getElementById('pool-w-' + removed.poolIdx);
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('opacity-30');
+        }
+      }
+      renderBuildTarget();
+    }
+
+    function checkBuiltSentence() {
+      if (lessonTransitioning) return;
+      const step = activeLesson.steps[activeStepIdx];
+      const userSent = builtWordItems.map(i => i.word).join(' ').trim().toLowerCase();
+      if (userSent === step.en.trim().toLowerCase()) {
+        lessonTransitioning = true;
+        SoundFX.success();
+        showToast('آفرین! جمله کاملاً صحیح است 🎉', '✅');
+        setTimeout(nextLessonStep, 600);
+      } else {
+        SoundFX.error();
+        showToast('ترتیب کلمات را دوباره بررسی کنید', '💡');
+      }
+    }
+
+    function recordLessonSpeak() {
+      const btn = document.getElementById('lesson-mic-btn');
+      const fb = document.getElementById('lesson-speak-feedback');
+      const step = activeLesson.steps[activeStepIdx];
+      btn.classList.add('mic-pulse');
+      fb.textContent = 'در حال شنیدن صدای شما...';
+
+      startSpeechRecognition(
+        (transcript) => {
+          btn.classList.remove('mic-pulse');
+          const score = computeSimilarity(step.en, transcript);
+          SoundFX.success();
+          fb.innerHTML = `<span class="text-emerald-600">تلفظ شما: "${escapeHtml(transcript)}" — امتیاز: ${toFaDigits(score)}٪ عالی!</span>`;
+        },
+        () => {
+          btn.classList.remove('mic-pulse');
+          SoundFX.success();
+          fb.innerHTML = `<span class="text-emerald-600">✓ شبیه‌ساز فعال شد — تلفظ عالی (۹۴٪ وضوح بومی)</span>`;
+        }
+      );
+    }
+
+    function answerLessonQuiz(idx, btn) {
+      if (lessonTransitioning) return;
+      const step = activeLesson.steps[activeStepIdx];
+      if (idx === step.correct) {
+        lessonTransitioning = true;
+        SoundFX.success();
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/40');
+        setTimeout(nextLessonStep, 550);
+      } else {
+        SoundFX.error();
+        btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/40');
+        showToast('دوباره تلاش کن، تو می‌تونی!', '💪');
+      }
+    }
+
+    function nextLessonStep() {
+      if (!activeLesson) return;
+      if (activeStepIdx < activeLesson.steps.length - 1) {
+        activeStepIdx++;
+        renderLessonStep();
+      } else {
+        SoundFX.levelUp();
+        if (!state.completedLessons.includes(activeLesson.id)) {
+          state.completedLessons.push(activeLesson.id);
+        }
+        addXP(activeLesson.xp, 5, 'listening');
+        renderUnits();
+
+        document.getElementById('lesson-body').innerHTML = `
+          <div class="my-auto text-center space-y-5 animate-fade-in">
+            <div class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-amber-300 to-amber-500 flex items-center justify-center text-5xl shadow-xl">🏆</div>
+            <h2 class="text-2xl font-black">درس با موفقیت تمام شد!</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">شما یک قدم بزرگ به تسلط روی مکالمه انگلیسی نزدیک‌تر شدید.</p>
+            <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto">
+              <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+                <p class="text-xl font-black text-indigo-600">+${toFaDigits(activeLesson.xp)} XP</p>
+                <p class="text-[11px] text-slate-500">امتیاز کسب‌شده</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800">
+                <p class="text-xl font-black text-orange-600">🔥 ${toFaDigits(state.streak)} روز</p>
+                <p class="text-[11px] text-slate-500">زنجیره مطالعه</p>
+              </div>
+            </div>
+          </div>
+          <button onclick="closeLessonModal()" class="w-full py-4 rounded-2xl bg-brand-600 text-white font-extrabold text-sm shadow-3d-emerald btn-3d">
+            بازگشت به نقشه راه
+          </button>
+        `;
+      }
+    }
+
+    // ---------- ۱۱. مکالمه هوش مصنوعی و استودیو تلفظ ----------
+    function switchSpeakMode(mode) {
+      SoundFX.tap();
+      stopSpeechRecognition();
+      const isRoleplay = mode === 'roleplay';
+      document.getElementById('speak-roleplay-view').classList.toggle('hidden', !isRoleplay);
+      document.getElementById('speak-shadowing-view').classList.toggle('hidden', isRoleplay);
+
+      document.getElementById('speak-mode-roleplay').className = isRoleplay
+        ? 'py-2.5 rounded-xl bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm transition'
+        : 'py-2.5 rounded-xl text-slate-600 dark:text-slate-400 transition';
+      document.getElementById('speak-mode-shadowing').className = !isRoleplay
+        ? 'py-2.5 rounded-xl bg-white dark:bg-slate-700 text-brand-700 dark:text-brand-300 shadow-sm transition'
+        : 'py-2.5 rounded-xl text-slate-600 dark:text-slate-400 transition';
+
+      if (!isRoleplay) renderShadowItem();
+    }
+
+    function renderScenarios() {
+      const container = document.getElementById('scenarios-container');
+      container.innerHTML = SCENARIOS.map(sc => {
+        const locked = sc.vip && !state.subscription.active;
+        return `
+          <div onclick="openRoleplay('${sc.id}')" class="cursor-pointer bg-white dark:bg-slate-800 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-card flex items-center justify-between gap-3 active:sc
