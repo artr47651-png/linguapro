@@ -1,0 +1,48 @@
+name: Build LinguaPro Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دریافت فایل‌های پروژه
+        uses: actions/checkout@v4
+
+      - name: نصب Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: نصب Java 17 (لازم برای Gradle اندروید)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: ساخت پروژه اندروید با Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "LinguaPro" "ir.linguapro.app" --web-dir=www
+          npx cap add android
+
+      - name: افزودن مجوز میکروفون و اینترنت به AndroidManifest
+        run: |
+          sed -i 's/<application>/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" \/>\n    <application>/' android/app/src/main/AndroidManifest.xml
+
+      - name: همگام‌سازی و کامپایل فایل APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: آپلود فایل APK آماده دانلود
+        uses: actions/upload-artifact@v4
+        with:
+          name: LinguaPro-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
